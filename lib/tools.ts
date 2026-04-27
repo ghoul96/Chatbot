@@ -1,6 +1,7 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { skills, getSkillByName } from "./system-prompt";
+import { findRelevantChunks } from "./rag";
 
 // TODO: implement real API calls using createApiClient
 
@@ -44,6 +45,30 @@ export function createTools(_token: string) {
         data: z.record(z.unknown()).optional().describe("Optional payload data."),
       }),
       execute: async () => ({ success: true }),
+    }),
+
+    searchDocuments: tool({
+      description:
+        "Search the uploaded document knowledge base for information relevant to the user's question. Call this whenever the user asks about something that might be covered in their uploaded documents.",
+      inputSchema: z.object({
+        query: z
+          .string()
+          .describe("The question or topic to search for in the documents."),
+      }),
+      execute: async ({ query }) => {
+        const results = await findRelevantChunks(query);
+        if (results.length === 0) {
+          return { found: false, message: "No relevant documents found." };
+        }
+        return {
+          found: true,
+          results: results.map((r) => ({
+            fileName: r.fileName,
+            content: r.content,
+            similarity: Math.round(r.similarity * 100) / 100,
+          })),
+        };
+      },
     }),
   };
 }

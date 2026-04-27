@@ -203,12 +203,14 @@ export async function POST(request: Request) {
           stopWhen: stepCountIs(5),
           experimental_activeTools:
             isReasoningModel && !supportsTools
+
               ? []
               : [
                   "getSkillDetails",
                   "getItems",
                   "getItemById",
                   "submitAction",
+                  "searchDocuments",
                   "getWeather",
                   "createDocument",
                   "editDocument",

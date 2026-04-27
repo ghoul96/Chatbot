@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Preview — CollegeCDI Chat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+    }
+
+    /* Fake school website */
+    header {
+      background: #1a365d;
+      color: white;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    header .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    header nav {
+      margin-left: auto;
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    header nav a { color: white; text-decoration: none; }
+    header nav a:hover { opacity: 1; text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(135deg, #2a4a7f 0%, #1a365d 100%);
+      color: white;
+      padding: 64px 32px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 36px; font-weight: 700; margin-bottom: 12px; }
+    .hero p { font-size: 18px; opacity: 0.8; max-width: 500px; margin: 0 auto; }
+
+    .content {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #1a365d; }
+    .card p { font-size: 14px; color: #4a5568; line-height: 1.6; }
+
+    .badge {
+      background: #2a4a7f;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #718096;
+      font-size: 13px;
+      margin-top: 40px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Simulated school website -->
+  <header>
+    <div class="logo">🎓 CollegeCDI</div>
+    <nav>
+      <a href="#">Accueil</a>
+      <a href="#">Programmes</a>
+      <a href="#">Admission</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Bienvenue au Collège CDI</h1>
+    <p>Formation professionnelle de qualité pour votre réussite.</p>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <span class="badge">Nouveau</span>
+      <h3>Programmes d'automne 2026</h3>
+      <p>Découvrez nos nouveaux programmes en technologie, santé et affaires pour la session d'automne.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Admission</span>
+      <h3>Portes ouvertes</h3>
+      <p>Visitez notre campus le 15 mai de 10h à 16h. Rencontrez nos professeurs et explorez nos laboratoires.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Services</span>
+      <h3>Aide financière</h3>
+      <p>Des bourses et prêts sont disponibles pour les étudiants admissibles. Consultez notre conseiller.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Ressources</span>
+      <h3>Bibliothèque en ligne</h3>
+      <p>Accédez à des milliers de ressources numériques, articles et manuels depuis n'importe où.</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Collège CDI — Tous droits réservés
+  </footer>
+
+  <!-- ✅ This is the widget embed snippet — same as what you'd put on any website -->
+  <script src="/chat.js" data-token="preview-token"></script>
+
+</body>
+</html>

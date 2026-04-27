@@ -94,6 +94,15 @@ export function AppSidebar({ user }: { user: User | undefined }) {
                   </TooltipContent>
                 </Tooltip>
               </div>
+              <Link
+                href="/"
+                onClick={() => setOpenMobile(false)}
+                className="group-data-[collapsible=icon]:hidden flex-1 min-w-0"
+              >
+                <span className="truncate text-[13px] font-semibold text-sidebar-foreground">
+                  CollegeCDI Chat
+                </span>
+              </Link>
               <div className="group-data-[collapsible=icon]:hidden">
                 <SidebarTrigger className="text-sidebar-foreground/60 transition-colors duration-150 hover:text-sidebar-foreground" />
               </div>
